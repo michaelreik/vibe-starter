@@ -29,7 +29,7 @@ do not read or print `.env.local`. Run:
 
 ```bash
 node scripts/env-tool.mjs init
-node scripts/env-tool.mjs check RESEND_API_KEY re_
+node scripts/env-tool.mjs check RESEND_API_KEY
 ```
 
 If the check passes, the key is already there: continue with the next step. Otherwise:

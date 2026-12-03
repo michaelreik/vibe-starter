@@ -5,7 +5,8 @@
 //   slot NAME                 add an empty NAME= line for the user to fill in
 //   set NAME VALUE            store a NON-secret value
 //   generate NAME             store a random secret
-//   check NAME [PREFIX]       report whether NAME is set (and starts with PREFIX)
+//   check NAME                report whether NAME is set (and, for known keys,
+//                             has the expected public prefix)
 //   supabase PROJECT_REF      store project URL and API keys from Supabase CLI
 //   push NAME...              send values to Vercel (production and preview)
 //   unset NAME                remove a variable from .env.local
@@ -19,6 +20,9 @@ import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { parseEnv } from "node:util";
 
 const FILE = ".env.local";
+// Fixed on purpose: a caller-supplied prefix would let a value be guessed
+// character by character.
+const KNOWN_PREFIXES = new Map([["RESEND_API_KEY", "re_"]]);
 const isWindows = process.platform === "win32";
 const [command, ...args] = process.argv.slice(2);
 
@@ -104,8 +108,9 @@ switch (command) {
     const name = validName(args[0]);
     const value = values()[name];
     if (!value) fail(`${name} is missing.`);
-    if (args[1] && !value.startsWith(args[1]))
-      fail(`${name} does not start with ${args[1]}.`);
+    const prefix = KNOWN_PREFIXES.get(name);
+    if (prefix && !value.startsWith(prefix))
+      fail(`${name} does not start with ${prefix}.`);
     console.log(`${name} is set (value not shown).`);
     break;
   }
