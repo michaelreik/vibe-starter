@@ -24,6 +24,7 @@ export function DeleteNoteButton({ id }: { id: string }) {
       variant="destructive"
       onClick={onClick}
       disabled={pending}
+      className="w-full sm:w-auto"
     >
       {pending ? "Deleting…" : "Delete"}
     </Button>

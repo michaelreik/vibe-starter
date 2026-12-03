@@ -21,7 +21,14 @@ export default async function EditNotePage({ params }: { params: Params }) {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Edit note</h1>
+      <div className="space-y-2">
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          Edit note
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Changes are saved to your private workspace.
+        </p>
+      </div>
       <NoteForm
         action={updateAction}
         defaults={{ title: note.title, body: note.body }}

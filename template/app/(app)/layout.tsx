@@ -1,9 +1,6 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { signOut } from "@/lib/actions/auth";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { Button } from "@/components/ui/button";
+import { AppSidebar } from "@/components/app-sidebar";
 
 export default async function AppLayout({
   children,
@@ -17,37 +14,13 @@ export default async function AppLayout({
   if (!user) redirect("/login");
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="border-b">
-        <div className="container mx-auto flex items-center justify-between p-4">
-          <nav className="flex gap-4 text-sm">
-            <Link href="/dashboard" className="font-semibold">
-              vibe-starter
-            </Link>
-            <Link
-              href="/notes"
-              className="text-muted-foreground hover:text-foreground"
-            >
-              Notes
-            </Link>
-            <Link
-              href="/account"
-              className="text-muted-foreground hover:text-foreground"
-            >
-              Account
-            </Link>
-          </nav>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <form action={signOut}>
-              <Button type="submit" variant="ghost" size="sm">
-                Sign out
-              </Button>
-            </form>
-          </div>
+    <div className="grid min-h-dvh grid-cols-[4.5rem_minmax(0,1fr)] bg-background md:grid-cols-[16rem_minmax(0,1fr)]">
+      <AppSidebar userEmail={user.email ?? ""} />
+      <main className="min-w-0">
+        <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
+          {children}
         </div>
-      </header>
-      <main className="flex-1 container mx-auto p-4">{children}</main>
+      </main>
     </div>
   );
 }

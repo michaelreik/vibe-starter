@@ -30,3 +30,10 @@ Without RLS, anon-key requests return all rows from anyone — a guaranteed data
 - Built on `@base-ui/react`, NOT Radix. The `asChild` prop is not supported on `Button`.
 - For "button that navigates", use `<Link href="..." className={buttonVariants()}>...</Link>`.
 - `<Button>` defaults to `type="button"` (Base UI behavior, unlike plain `<button>`). When placing one inside a `<form>` that should submit, **set `type="submit"` explicitly** — otherwise clicks are silently no-ops.
+
+## UI and design
+
+- Read `docs/DESIGN.md` before adding or changing user-facing UI.
+- The authenticated app shell uses a persistent left sidebar in `components/app-sidebar.tsx`; add top-level nav items there.
+- Keep pages mobile-first. New screens should work at about 390px wide and 1440px wide without overlapping text or horizontal scrolling.
+- Use the shared theme tokens in `app/globals.css` and shadcn/ui components in `components/ui/` before creating new visual primitives.

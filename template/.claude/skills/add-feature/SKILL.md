@@ -23,6 +23,7 @@ Open and read:
 - `PROGRESS.md` — what's been built, what's queued, what's open
 - `DECISIONS.md` — architectural choices that constrain options
 - `AGENTS.md` — Next 16 + Supabase gotchas
+- `docs/DESIGN.md` — responsive shell, navigation, and UI conventions
 
 If there are obvious conflicts (e.g., user asks for a feature already in "Built So Far"), surface them before planning.
 
@@ -33,6 +34,7 @@ Before writing any code, write a short plan in chat:
 - What columns / relationships?
 - What user actions (server actions in `lib/actions/`)?
 - What UI surface (pages under `app/(app)/<feature>/`, components under `components/<feature>/`)?
+- How the UI stays mobile-optimized inside the existing left-sidebar shell?
 - What's NOT in scope (avoid over-building)?
 
 Then ask 2-3 clarifying questions. Examples:
@@ -76,7 +78,9 @@ Use server components for data fetching (`createClient` from `@/lib/supabase/ser
 
 For navigation buttons use `<Link className={buttonVariants()}>` — `asChild` is not supported on the Button.
 
-Add a nav link in `app/(app)/layout.tsx` if the feature deserves a top-level entry.
+Add a nav link in `components/app-sidebar.tsx` if the feature deserves a top-level entry. Do not add competing top headers, bottom nav bars, or per-page primary navigation.
+
+Follow `docs/DESIGN.md` for page headers, form widths, responsive grids, card usage, and mobile checks. New pages must be usable at about 390px wide and 1440px wide.
 
 #### 3d. Tests
 

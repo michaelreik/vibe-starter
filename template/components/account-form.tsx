@@ -27,7 +27,7 @@ export function AccountForm({ email, initialFullName }: AccountFormProps) {
   }
 
   return (
-    <form action={action} className="space-y-4">
+    <form action={action} className="w-full space-y-4">
       <div className="space-y-2">
         <Label htmlFor="email">Email</Label>
         <Input id="email" value={email} disabled />
@@ -36,7 +36,7 @@ export function AccountForm({ email, initialFullName }: AccountFormProps) {
         <Label htmlFor="full_name">Full name</Label>
         <Input id="full_name" name="full_name" defaultValue={initialFullName} />
       </div>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" disabled={pending} className="w-full sm:w-auto">
         {pending ? "Saving…" : "Save"}
       </Button>
     </form>

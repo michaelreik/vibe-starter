@@ -14,7 +14,11 @@ type NoteFormProps = {
   submitLabel?: string;
 };
 
-export function NoteForm({ action, defaults, submitLabel = "Save" }: NoteFormProps) {
+export function NoteForm({
+  action,
+  defaults,
+  submitLabel = "Save",
+}: NoteFormProps) {
   const [pending, startTransition] = useTransition();
 
   function onAction(formData: FormData) {
@@ -27,7 +31,7 @@ export function NoteForm({ action, defaults, submitLabel = "Save" }: NoteFormPro
   }
 
   return (
-    <form action={onAction} className="space-y-4 max-w-2xl">
+    <form action={onAction} className="w-full max-w-2xl space-y-4">
       <div className="space-y-2">
         <Label htmlFor="title">Title</Label>
         <Input
@@ -43,11 +47,11 @@ export function NoteForm({ action, defaults, submitLabel = "Save" }: NoteFormPro
           id="body"
           name="body"
           rows={10}
-          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="min-h-52 w-full min-w-0 resize-y rounded-lg border border-input bg-background px-3 py-2 text-base shadow-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm dark:bg-input/30"
           defaultValue={defaults?.body ?? ""}
         />
       </div>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" disabled={pending} className="w-full sm:w-auto">
         {pending ? "Saving…" : submitLabel}
       </Button>
     </form>

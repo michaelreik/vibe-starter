@@ -9,6 +9,7 @@ This file is auto-discovered by Claude Code; treat it as the canonical
 1. **`PROGRESS.md`** — what we're building, what's been done, what's queued.
 2. **`DECISIONS.md`** — architectural decisions with the *why*. Don't reverse one without adding a superseding entry.
 3. **`AGENTS.md`** — Next.js 16-specific gotchas (this version differs from older training data).
+4. **`docs/DESIGN.md`** — responsive shell and UI conventions. Read before changing screens.
 
 ## First-time onboarding
 
@@ -45,6 +46,7 @@ The project ships with these agent skills under `.claude/skills/`:
 - Follow existing patterns. Server Actions return `{ error: string } | void`. Client wrappers use `useTransition` + `toast` for feedback.
 - shadcn/ui Button does NOT support `asChild` in this version — use `buttonVariants()` on a `<Link>` for navigation buttons.
 - Pages in `app/(app)/` are auth-protected via root middleware; you don't need to re-check auth in each page.
+- User-facing UI must follow `docs/DESIGN.md`: keep the left sidebar shell, use mobile-first layouts, and add top-level nav links in `components/app-sidebar.tsx`.
 
 ## Deployment
 

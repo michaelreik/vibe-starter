@@ -38,7 +38,7 @@ npm run dev
 
 - **Auth**: Email + password sign-in, session-refresh middleware, protected `/dashboard`, `/account`, `/notes`. Local dev seeds an admin user (`admin@example.local` / `changeme`); cloud setup creates one interactively.
 - **Database**: `profiles` and `notes` tables with full RLS.
-- **UI**: shadcn/ui, Tailwind v4, light/dark mode toggle.
+- **UI**: shadcn/ui, Tailwind v4, mobile-first left sidebar shell, light/dark mode toggle, and a documented design contract.
 - **Tests**: Vitest unit tests, Playwright e2e smoke tests.
 - **CI**: typecheck, lint, unit tests, build on every PR.
 - **Deploy**: `vercel.json` with security headers, EU region default.
@@ -48,6 +48,7 @@ npm run dev
 
 - `CLAUDE.md` — entry point for any coding agent.
 - `AGENTS.md` — Next.js 16 + Supabase gotchas (newer than most training data).
+- `docs/DESIGN.md` — responsive layout, navigation, and visual style rules.
 - `PROGRESS.md` — your project memory; the agent reads it every session.
 - `DECISIONS.md` — architectural decisions log.
 - `.vibe-state.json` — gitignored; tracks `/setup` progress.

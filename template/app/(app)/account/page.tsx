@@ -13,8 +13,15 @@ export default async function AccountPage() {
     .single();
 
   return (
-    <div className="max-w-md space-y-6">
-      <h1 className="text-2xl font-bold">Account</h1>
+    <div className="w-full max-w-xl space-y-6">
+      <div className="space-y-2">
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          Account
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Manage the profile attached to your signed-in user.
+        </p>
+      </div>
       <AccountForm
         email={profile?.email ?? user?.email ?? ""}
         initialFullName={profile?.full_name ?? ""}

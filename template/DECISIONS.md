@@ -80,3 +80,24 @@ Format per entry:
 **Why:** A single re-runnable `/setup` is dramatically simpler UX than asking the user to remember which step failed.
 
 **Trade-off:** Stale state can confuse the skill (e.g., user deleted the GitHub repo manually but `github_repo` is still in state). Edge cases are spelled out in the skill's "Edge cases" section.
+
+## 2026-06-11 — Mobile-first left sidebar app shell
+
+**Status:** active
+
+**Context:** The starter needs a consistent authenticated app frame that works
+out of the box on mobile and gives future agents one obvious place to extend
+navigation.
+
+**Decision:** Use `components/app-sidebar.tsx` as the canonical top-level
+navigation surface. The shell keeps a compact left rail on mobile and expands to
+a labeled sidebar on larger screens. Design conventions live in
+`docs/DESIGN.md` and are linked from the agent guidance.
+
+**Why:** A single persistent shell avoids feature-by-feature navigation drift,
+keeps mobile behavior predictable, and gives coding agents explicit rules to
+follow before adding new screens.
+
+**Trade-off:** The mobile layout reserves horizontal space for the rail. Very
+dense feature screens must be designed carefully around the narrower content
+area instead of assuming the full viewport width.
