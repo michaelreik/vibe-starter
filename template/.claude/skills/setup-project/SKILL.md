@@ -60,12 +60,29 @@ laptop and at Vercel").
 Verify these CLIs are installed: `git`, `gh`, `supabase` (already in devDeps,
 runnable as `npx supabase`), `vercel`.
 
-For each missing CLI, install it:
-- macOS: prefer `brew install <name>` if Homebrew is available.
-- Linux: `gh` via apt/dnf; `vercel` via `npm install -g vercel`.
-- Fall back to npm-installable equivalents where possible.
-- If you cannot install (no `brew`, no admin rights, etc.), STOP and tell the user
-  exactly what to install manually with copy-pasteable commands.
+For each missing CLI, install it yourself. The user should not have to type
+commands or enter an admin password:
+
+- **`vercel`** (every platform): `npm install -g vercel`. If that fails with a
+  permissions error (`EACCES`, common on macOS when Node came from the
+  nodejs.org installer), do not use `sudo`. Use `npx vercel` in place of
+  `vercel` for the rest of this skill.
+- **`gh` on macOS**: `brew install gh` if Homebrew is already installed. Do not
+  install Homebrew just for this: it is slow and asks for the admin password.
+  Without Homebrew, download the macOS zip for the machine's CPU
+  (`gh_<version>_macOS_arm64.zip` or `_amd64.zip`) from the latest release at
+  https://github.com/cli/cli/releases, unzip it, copy `bin/gh` to
+  `~/.local/bin/gh`, and call it by that path if `~/.local/bin` is not on PATH.
+- **`gh` and `git` on Windows**: `winget install -e --id GitHub.cli` and
+  `winget install -e --id Git.Git`. A freshly installed program is only found
+  in a new terminal; until then call it by its full path (for example
+  `C:\Program Files\GitHub CLI\gh.exe`).
+- **`gh` on Linux**: apt or dnf.
+- **`git` on macOS**: comes with the Xcode Command Line Tools
+  (`xcode-select --install`, opens a dialog the user confirms).
+
+If an install still fails, STOP and tell the user exactly what to install
+manually, with copy-pasteable commands.
 
 After all four are present, append `"tools_check"` to `completed_stages`.
 
@@ -176,7 +193,7 @@ if `.vibe-state.json.admin_email` is unset.
    if it returns something usable; otherwise prompt them.
 2. **Generate a strong password** — do NOT make the user invent one:
    ```bash
-   openssl rand -base64 18 | tr -d '+/=' | head -c 18
+   node -e "console.log(require('crypto').randomBytes(18).toString('base64url').slice(0, 18))"
    ```
 3. **Show both clearly** and pause: tell the user the password is shown
    only once, ask them to save it in their password manager, and wait for a
@@ -217,7 +234,7 @@ Append `"first_deploy"`.
 ### Stage 7: verified
 
 Open the production URL in the user's browser (`open <url>` on macOS,
-`xdg-open <url>` on Linux). Tell the user: "I've opened the deployed app.
+`xdg-open <url>` on Linux, `start <url>` on Windows). Tell the user: "I've opened the deployed app.
 Sign in with `<admin_email>` and the password you saved earlier. Come back
 and tell me 'logged in' once you see the dashboard."
 
